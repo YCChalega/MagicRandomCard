@@ -6,7 +6,7 @@ function App() {
   const [loading, setLoading] = useState(true)
 
   // Função para buscar uma carta aleatória
-  const fetchRandomCard = async () => {
+  const fetchCardAleatorio = async () => {
     setLoading(true)
     try {
       const response = await fetch('https://api.scryfall.com/cards/random')
@@ -25,12 +25,12 @@ function App() {
 
   // Busca uma carta assim que o app carregar
   useEffect(() => {
-    fetchRandomCard()
+    fetchCardAleatorio()
   }, [])
 
   return (
     <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
-      <h1>MTG Random Card</h1>
+      <h1>MTG Card Aleatorio</h1>
       
       <div style={{ minHeight: '500px', margin: '20px 0' }}>
         {loading ? (
@@ -52,7 +52,7 @@ function App() {
       </div>
 
       <button 
-        onClick={fetchRandomCard}
+        onClick={fetchCardAleatorio}
         style={{
           padding: '12px 24px',
           fontSize: '16px',
