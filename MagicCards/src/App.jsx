@@ -29,40 +29,29 @@ function App() {
   }, [])
 
   return (
-    <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
+    <div className="app-container">
       <h1>MTG Card Aleatorio</h1>
       
-      <div style={{ minHeight: '500px', margin: '20px 0' }}>
+      <div className="card-display-area">
         {loading ? (
           <p>Conjurando feitiço...</p>
         ) : (
           card && (
-            <div>
+            <div className="card-details">
               <h2>{card.name}</h2>
               <img 
                 src={card.image_uris?.normal || 'https://placehold.co/480x680?text=Imagem+indisponível'} 
                 alt={card.name}
-                style={{ borderRadius: '4.75%', boxShadow: '0 10px 20px rgba(0,0,0,0.5)', maxWidth: '300px' }}
+                className="card-image"
               />
-              <p><em>{card.type_line}</em></p>
-              <p>Raridade: <strong>{card.rarity.toUpperCase()}</strong></p>
+              <p className="card-type"><em>{card.type_line}</em></p>
+              <p className="card-rarity">Raridade: <strong>{card.rarity.toUpperCase()}</strong></p>
             </div>
           )
         )}
       </div>
 
-      <button 
-        onClick={fetchCardAleatorio}
-        style={{
-          padding: '12px 24px',
-          fontSize: '16px',
-          backgroundColor: '#222',
-          color: '#fff',
-          border: 'none',
-          borderRadius: '8px',
-          cursor: 'pointer'
-        }}
-      >
+      <button onClick={fetchCardAleatorio} className="generate-button">
         Gerar Nova Carta
       </button>
     </div>
